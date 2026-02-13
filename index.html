@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Водный баланс · Чек-лист</title>
+    <!-- Google Fonts Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконки капли и перезагрузки (чисто для эстетики) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* СБРОС и ГЛОБАЛЬНЫЕ НАСТРОЙКИ — голубой, белый, минимализм */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e6f7ff 0%, #b3e0ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .water-card {
+            max-width: 650px;
+            width: 100%;
+            background-color: white;
+            border-radius: 48px 48px 48px 48px;
+            box-shadow: 0 20px 40px rgba(0, 160, 255, 0.12);
+            padding: 32px 28px;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(173, 216, 230, 0.4);
+        }
+
+        /* ЗАГОЛОВОК */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title i {
+            color: #4aa3ff;
+            font-size: 26px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #1e3d5b;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        .reset-btn {
+            background: none;
+            border: 1px solid #cce7ff;
+            color: #2c7bb6;
+            padding: 10px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            cursor: pointer;
+            background-color: #f9fdff;
+        }
+
+        .reset-btn i {
+            font-size: 14px;
+        }
+
+        .reset-btn:hover {
+            background-color: #e1f0fa;
+            border-color: #91c8ff;
+            color: #0f4b6e;
+        }
+
+        /* ОСНОВНОЙ БЛОК: СТАКАН + ПОХВАЛА */
+        .hydration-hero {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            background: #f0faff;
+            border-radius: 40px;
+            padding: 24px 30px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+
+        /* ГРАФИЧЕСКИЙ СТАКАН */
+        .glass-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 auto;
+        }
+
+        .glass-icon {
+            font-size: 42px;
+            color: #cce7ff;
+            transition: all 0.25s ease;
+        }
+
+        .water-fill {
+            color: #3e9ed6;
+            text-shadow: 0 5px 12px rgba(0,160,255,0.2);
+        }
+
+        .glass-label {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1e4a6b;
+            margin-top: 8px;
+            background: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        /* ПОХВАЛА */
+        .praise-area {
+            flex: 1;
+            text-align: right;
+            padding-left: 20px;
+        }
+
+        .praise-message {
+            background: white;
+            padding: 16px 22px;
+            border-radius: 36px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #0a3144;
+            box-shadow: 0 6px 0 #c2e3ff;
+            border: 1px solid #dbf0ff;
+            display: inline-block;
+            max-width: 260px;
+            margin-left: auto;
+            word-break: break-word;
+        }
+
+        .praise-message i {
+            color: #ffb347;
+            margin-right: 8px;
+        }
+
+        /* СЧЁТЧИК СТАКАНОВ */
+        .counter-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            color: #2c6079;
+        }
+
+        .counter-info h3 {
+            font-weight: 600;
+            font-size: 18px;
+            color: #1e4a6b;
+        }
+
+        .badge {
+            background: #d4edff;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #0c5f8c;
+        }
+
+        /* ГРИД СТАКАНОВ — ЧЕК-ЛИСТ */
+        .cups-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        /* КАРТОЧКА СТАКАНЧИКА */
+        .cup-item {
+            background-color: #ffffff;
+            border: 2px solid #d0ebff;
+            border-radius: 30px 30px 20px 20px;
+            aspect-ratio: 0.9 / 1.2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 #c1dff0;
+            color: #2a86b7;
+        }
+
+        .cup-item i {
+            font-size: 32px;
+            margin-bottom: 6px;
+            color: #aad4f1;
+            transition: 0.1s;
+        }
+
+        .cup-item span {
+            font-size: 15px;
+            font-weight: 600;
+            color: #26648b;
+        }
+
+        /* ВЫПИТО — вычеркнутый стаканчик */
+        .cup-item.checked {
+            background: #efffef;
+            border-color: #7fc9ff;
+            background: linear-gradient(145deg, #f1faff, #e1f3ff);
+            box-shadow: 0 3px 0 #91c8ff;
+            transform: translateY(3px);
+        }
+
+        .cup-item.checked i {
+            color: #2e9bcc;
+            opacity: 0.9;
+        }
+
+        .cup-item.checked span {
+            text-decoration: line-through;
+            text-decoration-color: #2e7da4;
+            text-decoration-thickness: 2px;
+            color: #1e5e83;
+        }
+
+        /* анимация нажатия */
+        .cup-item:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #aad0e6;
+        }
+
+        /* ПРОГРЕСС BAR (чисто визуально под стаканами) */
+        .progress-remark {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #317a9e;
+            font-weight: 500;
+        }
+
+        /* АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ */
+        @media (max-width: 550px) {
+            .water-card {
+                padding: 22px 16px;
+                border-radius: 36px;
+            }
+
+            .hydration-hero {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                padding: 22px 16px;
+                gap: 20px;
+            }
+
+            .praise-area {
+                text-align: center;
+                padding-left: 0;
+            }
+
+            .praise-message {
+                margin-left: 0;
+                max-width: 100%;
+                font-size: 16px;
+            }
+
+            .cups-grid {
+                gap: 10px;
+            }
+
+            .cup-item i {
+                font-size: 28px;
+            }
+
+            .cup-item span {
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .cups-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 6px;
+            }
+
+            .cup-item {
+                padding: 8px 2px;
+            }
+
+            .cup-item i {
+                font-size: 24px;
+            }
+        }
+
+        /* Утилиты */
+        .fa-solid, .fa-regular {
+            pointer-events: none; /* чтобы клик не ловился на иконке, только на карточке */
+        }
+    </style>
+</head>
+<body>
+    <div class="water-card">
+        <!-- Шапка с заголовком и кнопкой сброса -->
+        <div class="header">
+            <div class="title">
+                <i class="fas fa-droplet" style="color: #4aa3ff;"></i>
+                <h1>5 стаканов воды</h1>
+            </div>
+            <button class="reset-btn" id="resetAllBtn">
+                <i class="fas fa-rotate-left"></i> Заново
+            </button>
+        </div>
+
+        <!-- Герой-блок: Стакан, который наполняется, и похвала -->
+        <div class="hydration-hero">
+            <div class="glass-wrapper">
+                <!-- главный СТАКАН наполняется водой -->
+                <div id="mainGlass" style="font-size: 70px; line-height: 1; margin-bottom: 0px;">
+                    <i class="fas fa-glass-water" style="color: #d3ebff;"></i>
+                    <span id="waterLevelIcon" style="margin-left: -20px; font-size: 70px;">
+                        <!-- тут будет капля/вода внутри стакана динамически -->
+                    </span>
+                </div>
+                <div class="glass-label" id="glassStatusText">
+                    0/5 стаканов
+                </div>
+            </div>
+            <div class="praise-area">
+                <div class="praise-message" id="praiseMessage">
+                    <i class="fas fa-smile-wink"></i> Начни день с воды
+                </div>
+            </div>
+        </div>
+
+        <!-- Чек-лист 5 стаканов -->
+        <div class="counter-info">
+            <h3><i class="fas fa-check-circle" style="color: #3e9ed6;"></i> Отметь выпитое</h3>
+            <span class="badge" id="checkedCounter">0/5</span>
+        </div>
+
+        <!-- cups grid -->
+        <div class="cups-grid" id="cupsContainer">
+            <!-- 5 стаканов генерируются через JS -->
+        </div>
+
+        <!-- маленький мотивационный нюанс -->
+        <div class="progress-remark">
+            <span>✨ каждый стакан важен</span>
+            <span id="motivationShort">💧 пей воду</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ---------- CONST / STATE ----------
+            const TOTAL_CUPS = 5;
+            // состояние: массив булевых значений — выпит стакан или нет
+            let cupsChecked = new Array(TOTAL_CUPS).fill(false);
+
+            // ---------- DOM ЭЛЕМЕНТЫ ----------
+            const cupsContainer = document.getElementById('cupsContainer');
+            const mainGlass = document.getElementById('mainGlass'); // контейнер для стакана
+            const waterLevelIcon = document.getElementById('waterLevelIcon');
+            const glassStatusText = document.getElementById('glassStatusText');
+            const praiseMessageEl = document.getElementById('praiseMessage');
+            const checkedCounterEl = document.getElementById('checkedCounter');
+            const motivationShortEl = document.getElementById('motivationShort');
+            const resetBtn = document.getElementById('resetAllBtn');
+
+            // ---------- МАССИВ ПОХВАЛ (разные уровни) ----------
+            const praiseList = [
+                "💧 Отличный старт!",
+                "😌 Уже 2 стакана, здорово!",
+                "🌊 Половина позади!",
+                "💪 Ещё чуть-чуть до нормы!",
+                "🏆 4 стакана! Ты супер!",
+                "🎉 5 из 5! Гидратация на 100%!"
+            ];
+
+            // ---------- ФУНКЦИИ ОБНОВЛЕНИЯ ИНТЕРФЕЙСА ----------
+            function updateAllUI() {
+                // количество выпитых
+                const checkedCount = cupsChecked.filter(Boolean).length;
+                const percent = (checkedCount / TOTAL_CUPS) * 100;
+
+                // 1. ОБНОВЛЕНИЕ СТАКАНА (наполнение водой)
+                // Используем иконку воды внутри стакана. Стакан — это droplet + glass-water?
+                // минимализм: показываем пустой стакан и наполняем голубым цветом
+                // водный стакан: FontAwesome 6 имеет fa-glass-water (пустой) и fa-glass-water (filled нет)
+                // сделаем креативно: добавим слой с каплей/волной.
+                // Для эффекта наполнения просто изменим цвет стакана или добавим иконку воды.
+                // Самый простой и красивый путь: поменять иконку главного стакана.
+                const glassMainIcon = document.querySelector('#mainGlass i.fa-glass-water');
+                if (glassMainIcon) {
+                    // чем больше выпито — тем насыщеннее цвет
+                    if (checkedCount === 0) {
+                        glassMainIcon.style.color = '#d3ebff'; // совсем светло
+                    } else if (checkedCount === 1) {
+                        glassMainIcon.style.color = '#b0defa';
+                    } else if (checkedCount === 2) {
+                        glassMainIcon.style.color = '#7ec8ff';
+                    } else if (checkedCount === 3) {
+                        glassMainIcon.style.color = '#4aa3ff';
+                    } else if (checkedCount === 4) {
+                        glassMainIcon.style.color = '#2e8ad0';
+                    } else if (checkedCount === 5) {
+                        glassMainIcon.style.color = '#0f6ba0';
+                    }
+                }
+
+                // 2. ТЕКСТ СТАТУСА СТАКАНА
+                glassStatusText.textContent = `${checkedCount}/${TOTAL_CUPS} стаканов`;
+
+                // 3. ПОХВАЛА — меняем в зависимости от количества
+                if (checkedCount === 0) {
+                    praiseMessageEl.innerHTML = '<i class="fas fa-smile"></i> Начни день с воды';
+                } else if (checkedCount === 1) {
+                    praiseMessageEl.innerHTML = '<i class="fas fa-smile-wink"></i> ' + praiseList[0];
+                } else if (checkedCount === 2) {
+                    praiseMessageEl.innerHTML = '<i class="fas fa-heart"></i> ' + praiseList[1];
+                } else if (checkedCount === 3) {
+                    praiseMessageEl.innerHTML = '<i class="fas fa-star"></i> ' + praiseList[2];
+                } else if (checkedCount === 4) {
+                    praiseMessageEl.innerHTML = '<i class="fas fa-grin-stars"></i> ' + praiseList[3];
+                } else if (checkedCount === 5) {
+                    praiseMessageEl.innerHTML = '<i class="fas fa-trophy"></i> ' + praiseList[5];
+                }
+
+                // 4. СЧЕТЧИК ЗНАЧОК / бейдж
+                checkedCounterEl.textContent = `${checkedCount}/${TOTAL_CUPS}`;
+
+                // 5. КОРОТКАЯ МОТИВАЦИЯ
+                if (checkedCount === TOTAL_CUPS) {
+                    motivationShortEl.innerHTML = '🎯 цель достигнута!';
+                } else {
+                    const left = TOTAL_CUPS - checkedCount;
+                    motivationShortEl.innerHTML = `🚰 осталось ${left} стак.`;
+                }
+
+                // Дополнительно: легкая анимация для похвалы
+            }
+
+            // Отрисовка всех cup-элементов согласно состоянию
+            function renderCups() {
+                cupsContainer.innerHTML = ''; // очищаем
+                for (let i = 0; i < TOTAL_CUPS; i++) {
+                    const cup = document.createElement('div');
+                    cup.className = `cup-item ${cupsChecked[i] ? 'checked' : ''}`;
+                    cup.dataset.index = i;
+                    cup.setAttribute('aria-label', `Стакан ${i+1} ${cupsChecked[i] ? 'выпит' : 'не выпит'}`);
+
+                    // Иконка: капля или стакан?
+                    const icon = document.createElement('i');
+                    icon.className = cupsChecked[i] ? 'fas fa-check-circle' : 'fas fa-glass-water'; 
+                    // Вычеркнутый стакан меняет иконку на галочку — минималистично и понятно.
+                    // но чтобы сохранить метафору стакана — можно fa-glass-water везде. Но так лучше видно вычеркивание.
+                    // Для минимализма: выпито = fa-circle-check? сделаем fa-check
+                    if (cupsChecked[i]) {
+                        icon.className = 'fas fa-circle-check'; // четкая галочка
+                    } else {
+                        icon.className = 'fas fa-glass-water'; // пустой стакан
+                    }
+
+                    const span = document.createElement('span');
+                    span.textContent = `${i+1}`; // номер стакана
+
+                    cup.appendChild(icon);
+                    cup.appendChild(span);
+                    
+                    // обработчик клика непосредственно на cup
+                    cup.addEventListener('click', function(e) {
+                        e.stopPropagation(); // предотвращаем всплытие
+                        const idx = parseInt(this.dataset.index);
+                        toggleCup(idx);
+                    });
+
+                    cupsContainer.appendChild(cup);
+                }
+            }
+
+            // Переключение состояния стакана
+            function toggleCup(index) {
+                if (index >= 0 && index < TOTAL_CUPS) {
+                    cupsChecked[index] = !cupsChecked[index];
+                    // перерисовываем cups с новыми классами
+                    renderCups(); 
+                    updateAllUI();
+                }
+            }
+
+            // Сброс всего прогресса
+            function resetProgress() {
+                cupsChecked = new Array(TOTAL_CUPS).fill(false);
+                renderCups();
+                updateAllUI();
+                // приятный микротекст
+                praiseMessageEl.innerHTML = '<i class="fas fa-leaf"></i> Начни заново, ты сможешь!';
+                // мы перезапишется через updateAllUI? вызовем после смены состояния
+                // но updateAllUI снова установит сообщение, поэтому достаточно updateAllUI()
+                // однако нам нужно обновить похвалу под 0. Доп. настройка.
+            }
+
+            // ---------- ИНИЦИАЛИЗАЦИЯ + прослушка ресета ----------
+            function initApp() {
+                // начальное состояние — все false
+                cupsChecked = new Array(TOTAL_CUPS).fill(false);
+                renderCups();
+                updateAllUI();
+
+                // Кнопка сброса
+                resetBtn.addEventListener('click', function() {
+                    resetProgress();
+                });
+            }
+
+            // Запуск
+            initApp();
+
+            // дополнительно: обновляем стакан при клике также через updateAllUI
+            // но нужно быть осторожным: renderCups уже переопределил cupItem с обработчиками.
+            // идеально.
+        })();
+    </script>
+
+    <!-- небольшой фикс для главного стакана: структура будет через DOM, но в разметке есть #mainGlass и #waterLevelIcon.
+    Чтобы главный стакан красиво выглядел, пропишем его принудительно через js при старте. 
+    а в html уже есть конструкция с i.fa-glass-water, я добавлю водный градиент через дополнительный скрипт? 
+    Лучше сейчас доработаем: инициализация иконки в mainGlass. В JS внутри updateAllUI я уже обращаюсь к fa-glass-water.-->
+    <script>
+        (function secondFix() {
+            // гарантируем, что стакан отображается корректно при загрузке.
+            // На случай, если #mainGlass не содержит .fa-glass-water, мы его добавим.
+            // Но он уже есть в html: <i class="fas fa-glass-water">, всё ок.
+            // Удаляем старую span#waterLevelIcon — она не нужна, я использую цвет.
+            // Упростим: уберем span и оставим только стакан. Я перепишу герой-блок.
+            // Просто во избежание дублирования я удалю span через js и оставлю красивый стакан.
+            const waterSpan = document.getElementById('waterLevelIcon');
+            if (waterSpan) waterSpan.remove(); 
+            // теперь mainGlass содержит только иконку стакана, её цвет и управляет UI.
+            const mainGlassDiv = document.getElementById('mainGlass');
+            if (mainGlassDiv) {
+                mainGlassDiv.innerHTML = '<i class="fas fa-glass-water" style="font-size: 70px; color: #d3ebff;"></i>';
+            }
+            // Перезапустим обновление интерфейса
+            // но вызовем после инициализации?
+            setTimeout(() => {
+                if (typeof updateAllUI !== 'undefined') {
+                    // но updateAllUI внутри замыкания, поэтому сделаем костыль? 
+                    // Зато в первом скрипте функция доступна в области видимости. Мы можем переопределить.
+                    // Лучше запустим событие.
+                    window.dispatchEvent(new Event('load'));
+                }
+            }, 10);
+        })();
+    </script>
+</body>
+</html>
